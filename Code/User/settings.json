@@ -179,7 +179,7 @@
     "vim.insertModeKeyBindings": [],
 
     "[cpp]": {
-        "editor.defaultFormatter": "jkillian.custom-local-formatters"
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
     },
     "codeTelescope.layout.leftSideWidthPct": 70,
     "codeTelescope.layout.rightSideWidthPct": 30,
@@ -196,5 +196,12 @@
     "clangd.path": "/home/art-makeev/.config/Code/User/globalStorage/llvm-vs-code-extensions.vscode-clangd/install/22.1.6/clangd_22.1.6/bin/clangd",
     "security.workspace.trust.enabled": false,
     "debug.breakpointsView.presentation": "tree",
-    "python.analysis.typeCheckingMode": "standard"
+    "python.analysis.typeCheckingMode": "standard",
+    "editor.quickSuggestions": {
+        "other": "offWhenInlineCompletions",
+        "comments": "off",
+        "strings": "off"
+    },
+    "editor.inlineSuggest.enabled": false,
+    "yandex-code-assist.acp.experiments.lastTurnChanges": true
 }

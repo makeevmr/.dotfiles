@@ -44,8 +44,9 @@ output * scale 1
 # Preserve the laptop's current HiDPI scaling.
 output eDP-1 scale 2
 
-# Match the 4K monitor by identity so its settings follow it across ports.
+# Match the 4K monitors by identity so their settings follow them across ports.
 output "Lenovo Group Limited LEN P27u-10 0x01010101" mode 3840x2160@29.981Hz scale 2
+output "Samsung Electric Company S27B80T HCRY100717" mode 3840x2160@29.970Hz scale 2
 
 # Touchpad
 input type:touchpad {
