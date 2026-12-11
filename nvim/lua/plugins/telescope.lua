@@ -1,8 +1,3 @@
---keymaps
-local builtin = require('telescope.builtin')
-vim.keymap.set('n', '<leader>ff', builtin.find_files, {})
-vim.keymap.set('n', '<leader>fg', builtin.live_grep, {})
-vim.keymap.set('n', '<leader>fb', builtin.buffers, {})
 local actions = require "telescope.actions"
 
 require('telescope').setup {
@@ -24,6 +19,8 @@ require('telescope').setup {
             "--glob=!**/.vscode/*",
             "--glob=!**/build/*",
             "--glob=!**/dist/*",
+            "--glob=!**/node_modules/*",
+            "--glob=!**/.venv/*",
             "--glob=!**/yarn.lock",
             "--glob=!**/package-lock.json",
         },
@@ -109,12 +106,11 @@ require('telescope').setup {
                 "--glob=!**/.vscode/*",
                 "--glob=!**/build/*",
                 "--glob=!**/dist/*",
+                "--glob=!**/node_modules/*",
+                "--glob=!**/.venv/*",
                 "--glob=!**/yarn.lock",
                 "--glob=!**/package-lock.json",
             },
         },
-    },
-    file_ignore_patterns = {
-        "node_modules", "build", "dist", "yarn.lock"
     },
 }

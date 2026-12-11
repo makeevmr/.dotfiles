@@ -34,30 +34,39 @@ require("lazy").setup({
     {
         'neovim/nvim-lspconfig'
     },
-    -- Color schemes
-    {
-        "ellisonleao/gruvbox.nvim", priority = 1000
-    },
+    -- Color scheme
     {
         "folke/tokyonight.nvim", lazy = false, priority = 1000
     },
     -- For autocomplete visualization (https://github.com/hrsh7th/nvim-cmp)
     {
-        { "hrsh7th/nvim-cmp" },
-        { "hrsh7th/cmp-nvim-lsp" },
-        { "hrsh7th/cmp-buffer" },
-        { "hrsh7th/cmp-path" },
-        { "hrsh7th/cmp-cmdline" },
-        { "hrsh7th/nvim-cmp" },
+        "hrsh7th/nvim-cmp",
+        event = "InsertEnter",
+        dependencies = {
+            "hrsh7th/cmp-nvim-lsp",
+            "hrsh7th/cmp-buffer",
+            "hrsh7th/cmp-path",
+            "hrsh7th/cmp-cmdline",
+        },
+        config = function() require('plugins.cmp') end,
     },
     -- For files and text search (https://github.com/nvim-telescope/telescope.nvim)
     {
         'nvim-telescope/telescope.nvim',
-        dependencies = { 'nvim-lua/plenary.nvim' }
+        dependencies = { 'nvim-lua/plenary.nvim' },
+        cmd = 'Telescope',
+        keys = {
+            { '<leader>ff', '<cmd>Telescope find_files<cr>', desc = 'Find files' },
+            { '<leader>fg', '<cmd>Telescope live_grep<cr>', desc = 'Search text' },
+            { '<leader>fb', '<cmd>Telescope buffers<cr>', desc = 'Find buffers' },
+        },
+        config = function() require('plugins.telescope') end,
     },
     -- Autopairs (https://github.com/windwp/nvim-autopairs)
     {
-        'windwp/nvim-autopairs'
+        'windwp/nvim-autopairs',
+        event = 'InsertEnter',
+        config = function() require('plugins.autopairs') end,
     },
     -- Scrollbarh (https://github.com/petertriho/nvim-scrollbar)
     {

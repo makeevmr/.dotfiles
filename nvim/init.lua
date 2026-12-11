@@ -7,8 +7,6 @@ require('core.plugins')  -- Lazyvim for plugins installation
 require('core.colors')   -- Tokyo Night color scheme
 
 -- Plugins
-require('plugins.autopairs')  -- Autopair brackets support
-require('plugins.cmp')        -- Autocompletion
 require('plugins.comment')    -- Comments support
 require('plugins.gitsigns')   -- Git support
 require('plugins.harpoon')    -- For better file navigation
@@ -19,5 +17,4 @@ require('plugins.lualine')    -- Status line support
 require('plugins.surround')   -- Better work with brackets
 require('plugins.neotree')    -- Files tree
 require('plugins.scrollbar')  -- Git signs on scrollbar support
-require('plugins.telescope')  -- File finder, grep, current buffers
 require('plugins.treesitter') -- Better syntax highlighting

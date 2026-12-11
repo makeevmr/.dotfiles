@@ -50,7 +50,7 @@
     "vim.useSystemClipboard": true,
 
     "vim.highlightedyank.enable": true,
-    "vim.highlightedyank.color": "rgba(255, 255, 0, 0.35)",
+    "vim.highlightedyank.color": "rgba(224, 175, 104, 0.35)",
     "vim.highlightedyank.duration": 300,
 
     "vim.leader": "<space>",

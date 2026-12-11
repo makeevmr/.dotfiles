@@ -25,8 +25,8 @@
         "tooltip": false
     },
     "custom/power-profile": {
-        "exec": "powerprofilesctl get",
-        "interval": 5,
+        "exec": "exec ~/.config/waybar/scripts/watch-power-profile.py",
+        "restart-interval": 30,
         "format": "MODE: {}",
         "tooltip": false
     },

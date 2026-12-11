@@ -1,0 +1,18 @@
+# Tokyo Night palette for Sway's exit prompt and configuration errors.
+[warning]
+background=1a1b26
+text=c0caf5
+border=e0af68
+border-bottom=e0af68
+button-background=292e42
+button-text=c0caf5
+details-background=16161e
+
+[error]
+background=1a1b26
+text=c0caf5
+border=f7768e
+border-bottom=f7768e
+button-background=292e42
+button-text=c0caf5
+details-background=16161e

@@ -8,34 +8,9 @@
 @define-color warning #ff9e64;
 @define-color critical #f7768e;
 
-/* Base and module colors. */
-@define-color white #ffffff;
-@define-color black #000000;
-@define-color slate #64727d;
-@define-color charcoal #2d3436;
-@define-color gray #3f3f3f;
-@define-color muted_blue #90b1b1;
-@define-color blue #2980b9;
-@define-color green #26a65b;
-@define-color purple #9b59b6;
-@define-color brown #964b00;
-@define-color yellow #f1c40f;
-@define-color pink #fff0f5;
-@define-color orange #ffa000;
-@define-color media_paused #51a37a;
-@define-color media_foreground #2a5c45;
-@define-color language_foreground #740864;
-@define-color power_profile_background #34495e;
-@define-color media_background #66cc99;
-@define-color idle_active_background #ecf0f1;
-@define-color language_background #00b093;
-@define-color keyboard_background #97e1ad;
-
-/* Translucent colors. */
+/* Translucent colors use the same palette. */
 @define-color bar_background alpha(@background, 0.94);
-@define-color overlay alpha(@black, 0.2);
-@define-color legacy_bar_background rgba(43, 48, 59, 0.5);
-@define-color legacy_bar_border alpha(@slate, 0.5);
+@define-color overlay alpha(@background, 0.2);
 
 * {
     /* `otf-font-awesome` is required to be installed for icons */
@@ -44,9 +19,6 @@
 }
 
 window#waybar {
-    background-color: @legacy_bar_background;
-    border-bottom: 3px solid @legacy_bar_border;
-    color: @white;
     transition-property: background-color;
     transition-duration: .5s;
 }
@@ -55,247 +27,44 @@ window#waybar.hidden {
     opacity: 0.2;
 }
 
-window#waybar.termite {
-    background-color: @gray;
-}
-
-window#waybar.chromium {
-    background-color: @black;
-    border: none;
-}
-
 button {
-    /* Use box-shadow instead of border so the text isn't offset */
     box-shadow: inset 0 -3px transparent;
-    /* Avoid rounded borders under each button name */
     border: none;
     border-radius: 0;
 }
 
-/* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
 button:hover {
     background: inherit;
-    box-shadow: inset 0 -3px @white;
+    box-shadow: inset 0 -3px @foreground;
 }
 
-#workspaces button {
-    padding: 0 5px;
-    background-color: transparent;
-    color: @white;
+label:focus {
+    background-color: @background;
 }
 
-#workspaces button:hover {
-    background: @overlay;
-}
-
-#workspaces button.focused {
-    background-color: @slate;
-    box-shadow: inset 0 -3px @white;
-}
-
-#workspaces button.urgent {
-    background-color: @critical;
-}
-
-#mode {
-    background-color: @slate;
-    border-bottom: 3px solid @white;
-}
-
-#clock,
-#battery,
-#cpu,
-#memory,
-#disk,
-#temperature,
-#custom-temperature,
-#backlight,
-#network,
-#pulseaudio,
-#wireplumber,
-#custom-power-profile,
-#custom-media,
-#tray,
-#mode,
-#idle_inhibitor,
-#scratchpad,
-#mpd {
-    padding: 0 10px;
-    color: @white;
-}
-
-#window,
-#workspaces {
+#window {
     margin: 0 4px;
 }
 
-/* If workspaces is the leftmost module, omit left margin */
+/* Omit the outside margin when workspaces is at an edge of the bar. */
 .modules-left > widget:first-child > #workspaces {
     margin-left: 0;
 }
 
-/* If workspaces is the rightmost module, omit right margin */
 .modules-right > widget:last-child > #workspaces {
     margin-right: 0;
 }
 
-#clock {
-    background-color: @slate;
-}
-
-#battery {
-    background-color: @white;
-    color: @black;
-}
-
-#battery.charging, #battery.plugged {
-    color: @white;
-    background-color: @green;
-}
-
-@keyframes blink {
-    to {
-        background-color: @white;
-        color: @black;
-    }
-}
-
-#battery.critical:not(.charging) {
-    background-color: @critical;
-    color: @white;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-}
-
-label:focus {
-    background-color: @black;
-}
-
-#cpu {
-    background-color: @green;
-    color: @black;
-}
-
-#memory {
-    background-color: @purple;
-}
-
-#disk {
-    background-color: @brown;
-}
-
-#backlight {
-    background-color: @muted_blue;
-}
-
-#network {
-    background-color: @blue;
-}
-
-#network.disconnected {
-    background-color: @critical;
-}
-
-#pulseaudio {
-    background-color: @yellow;
-    color: @black;
-}
-
-#pulseaudio.muted {
-    background-color: @muted_blue;
-    color: @media_foreground;
-}
-
-#wireplumber {
-    background-color: @pink;
-    color: @black;
-}
-
-#wireplumber.muted {
-    background-color: @critical;
-}
-
-#custom-power-profile {
-    background-color: @power_profile_background;
-}
-
 #custom-media {
-    background-color: @media_background;
-    color: @media_foreground;
     min-width: 100px;
-}
-
-#custom-media.custom-spotify {
-    background-color: @media_background;
-}
-
-#custom-media.custom-vlc {
-    background-color: @orange;
-}
-
-#temperature {
-    background-color: @warning;
-}
-
-#temperature.critical {
-    background-color: @critical;
-}
-
-#tray {
-    background-color: @blue;
 }
 
 #tray > .passive {
     -gtk-icon-effect: dim;
 }
 
-#tray > .needs-attention {
-    -gtk-icon-effect: highlight;
-    background-color: @critical;
-}
-
-#idle_inhibitor {
-    background-color: @charcoal;
-}
-
-#idle_inhibitor.activated {
-    background-color: @idle_active_background;
-    color: @charcoal;
-}
-
-#mpd {
-    background-color: @media_background;
-    color: @media_foreground;
-}
-
-#mpd.disconnected {
-    background-color: @critical;
-}
-
-#mpd.stopped {
-    background-color: @muted_blue;
-}
-
-#mpd.paused {
-    background-color: @media_paused;
-}
-
-#language {
-    background: @language_background;
-    color: @language_foreground;
-    padding: 0 5px;
-    margin: 0 5px;
-    min-width: 16px;
-}
-
+#language,
 #keyboard-state {
-    background: @keyboard_background;
-    color: @black;
-    padding: 0 0px;
-    margin: 0 5px;
     min-width: 16px;
 }
 
@@ -307,12 +76,8 @@ label:focus {
     background: @overlay;
 }
 
-#scratchpad {
-    background: @overlay;
-}
-
 #scratchpad.empty {
-	background-color: transparent;
+    background-color: transparent;
 }
 
 /* Tokyo Night theme for all Waybar blocks. */
@@ -421,12 +186,19 @@ window#waybar {
 }
 
 #workspaces button {
+    /* Override the GTK theme's 32px minimum for text buttons. */
+    min-width: 14px;
+    min-height: 20px;
     background-color: transparent;
     color: @muted_foreground;
     border: none;
     border-radius: 7px;
     box-shadow: none;
     padding: 0 8px;
+}
+
+#workspaces button label {
+    font-size: 12px;
 }
 
 #workspaces button:hover {

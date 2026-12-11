@@ -1,0 +1,32 @@
+/* Match Tokyo Night in VS Code without changing other GTK applications. */
+@define-color thunar_background #1a1b26;
+@define-color thunar_sidebar #16161e;
+@define-color thunar_foreground #c0caf5;
+@define-color thunar_selection #283457;
+
+.thunar,
+.thunar .standard-view,
+.thunar .standard-view .view:not(:selected) {
+    background-color: @thunar_background;
+    color: @thunar_foreground;
+}
+
+.thunar toolbar,
+.thunar menubar,
+.thunar statusbar,
+.thunar scrolledwindow.sidebar,
+.thunar .sidebar .view:not(:selected) {
+    background-color: @thunar_sidebar;
+    color: @thunar_foreground;
+}
+
+.thunar .standard-view .view,
+.thunar .sidebar .view {
+    box-shadow: none;
+}
+
+.thunar .standard-view .view:selected,
+.thunar .sidebar .view:selected {
+    background-color: @thunar_selection;
+    color: @thunar_foreground;
+}

@@ -28,7 +28,9 @@ install_nvim() {
 
 install_sway() {
     echo "Installing sway..."
-    sudo apt install fuzzel gtklock jq pulseaudio-utils sway swayidle waybar
+    sudo apt install fuzzel gtklock jq pulseaudio-utils sway swayidle waybar \
+        sassc gnome-themes-extra gtk2-engines-murrine python3-gi
+    "$HOME/.dotfiles/sway/setup-tokyonight.sh"
     "$HOME/.dotfiles/zsh/setup-sway-environment.sh"
 }
 
