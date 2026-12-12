@@ -2,8 +2,8 @@
 draw_bold_text_with_bright_colors = false
 
 [colors.primary]
+background = "#1a1b26"
 foreground = "#c0caf5"
-background = "#000000"
 
 [colors.cursor]
 text = "#1a1b26"

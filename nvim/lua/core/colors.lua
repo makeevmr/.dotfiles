@@ -8,9 +8,6 @@ require("tokyonight").setup({
         functions = { italic = false },
         variables = { italic = false },
     },
-    on_colors = function(colors)
-        colors.bg = "#000000"
-    end,
     on_highlights = function(highlights, colors)
         for _, group in ipairs({
             "NeoTreeNormal",
